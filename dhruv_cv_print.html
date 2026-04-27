@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhruv Aggarwal — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@300;400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f0ece8;
+  --white: #ffffff;
+  --ink: #1c1917;
+  --ink-mid: #44403c;
+  --ink-soft: #78716c;
+  --accent: #1d4ed8;
+  --accent-light: #bfdbfe;
+  --accent-pale: #eff6ff;
+  --border: #e2ddd8;
+  --tag-bg: #f0f4ff;
+  --tag-border: #c7d7f9;
+}
+
+/* ── SCREEN STYLES ── */
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 32px 20px 48px;
+}
+
+.screen-label {
+  text-align: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: 10px;
+}
+
+.a4-page {
+  width: 210mm;
+  min-height: 297mm;
+  background: var(--white);
+  margin: 0 auto 32px;
+  box-shadow: 0 4px 40px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: rise 0.6s cubic-bezier(0.22,1,0.36,1) both;
+}
+.a4-page:last-of-type { margin-bottom: 0; }
+
+@keyframes rise {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--ink);
+  color: #fff;
+  padding: 32px 40px 26px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -50px; right: 70px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+.name-block h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: #fff;
+}
+.name-block h1 em { font-style: italic; color: var(--accent-light); }
+.name-block .tagline {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-top: 8px;
+}
+.header-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-end;
+  padding-top: 3px;
+}
+.contact-item {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5px;
+  color: rgba(255,255,255,0.6);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.contact-item a { color: var(--accent-light); text-decoration: none; }
+.contact-dot {
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+.header-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin: 18px 0 14px;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.11);
+  border-radius: 3px;
+  padding: 3px 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+}
+.badge.highlight {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ── MINI HEADER (page 2) ── */
+.mini-header {
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+.mini-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+.mini-name em { font-style: italic; color: var(--accent-light); }
+.mini-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+.mini-pg {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.1em;
+}
+
+/* ── TWO-COLUMN BODY ── */
+.body {
+  display: grid;
+  grid-template-columns: 1fr 210px;
+  flex: 1;
+}
+
+/* ── MAIN COLUMN ── */
+.main-col {
+  padding: 26px 32px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.section {}
+.sec-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* entries */
+.entry {
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.entry:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.entry-role {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.entry-org {
+  font-size: 11.5px;
+  color: var(--accent);
+  margin-top: 2px;
+  font-weight: 700;
+}
+.entry-date {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  letter-spacing: 0.07em;
+  margin-top: 2px;
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  border-radius: 3px;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+.entry-desc {
+  font-size: 11.5px;
+  color: var(--ink-mid);
+  line-height: 1.65;
+  margin-top: 6px;
+}
+.entry-desc ul { list-style: none; padding: 0; }
+.entry-desc ul li { margin-bottom: 3px; }
+.entry-desc ul li::before { content: '→ '; color: var(--accent); font-weight: 700; }
+
+/* projects */
+.project-card {
+  background: var(--accent-pale);
+  border: 1px solid var(--accent-light);
+  border-left: 3px solid var(--accent);
+  border-radius: 3px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.project-card:last-child { margin-bottom: 0; }
+.project-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.project-status {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 7.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: #dcfce7;
+  color: #15803d;
+  border-radius: 20px;
+  padding: 1px 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.project-desc {
+  font-size: 11px;
+  color: var(--ink-mid);
+  line-height: 1.6;
+  margin-top: 4px;
+}
+
+/* ── SIDEBAR ── */
+.side-col {
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.side-sec-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* skills */
+.skill-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+}
+.skill-name { font-size: 11.5px; color: var(--ink-mid); }
+.skill-dots { display: flex; gap: 3px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); }
+.dot.filled { background: var(--accent); }
+
+/* tags */
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag {
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  color: var(--accent);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  border-radius: 3px;
+  padding: 2px 7px;
+}
+.tag.dark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* achievements */
+.achieve-item {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 9px;
+  align-items: flex-start;
+}
+.achieve-item:last-child { margin-bottom: 0; }
+.achieve-icon {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.achieve-text { font-size: 11px; color: var(--ink-mid); line-height: 1.5; }
+.achieve-text strong { display: block; color: var(--ink); font-size: 11.5px; margin-bottom: 1px; }
+
+/* education */
+.edu-block {
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.edu-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.edu-degree { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.edu-school { font-size: 10.5px; color: var(--accent); margin-top: 2px; line-height: 1.35; }
+.edu-year { font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; color: var(--ink-soft); margin-top: 2px; }
+
+/* page footer */
+.page-footer {
+  padding: 8px 40px;
+  background: #faf8f5;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+.page-footer span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: #bbb;
+  text-transform: uppercase;
+}
+
+/* ── SCREEN HINT ── */
+.print-hint {
+  text-align: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-top: 28px;
+  padding-bottom: 12px;
+}
+
+/* ── PRINT MEDIA ── */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    padding: 0;
+    background: white;
+  }
+
+  .screen-label,
+  .print-hint { display: none; }
+
+  .a4-page {
+    width: 210mm;
+    height: 297mm;
+    min-height: unset;
+    margin: 0;
+    box-shadow: none;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+
+  .a4-page:last-of-type {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════
+     PAGE 1 — Header + Projects + Education + Skills
+     ════════════════════════════════ -->
+<p class="screen-label">◆ Page 1 of 2</p>
+<div class="a4-page">
+
+  <header class="header">
+    <div class="header-top">
+      <div class="name-block">
+        <h1>Dhruv <em>Aggarwal</em></h1>
+        <p class="tagline">B.Tech · Computer Science &amp; IT · 2nd Year · UPES Dehradun</p>
+      </div>
+      <div class="header-contacts">
+        <div class="contact-item"><div class="contact-dot"></div>dhruv07aggarwal@gmail.com</div>
+        <div class="contact-item"><div class="contact-dot"></div>+91 7078115965</div>
+        <div class="contact-item"><div class="contact-dot"></div><a href="https://www.linkedin.com/in/dhruv-aggarwal-133a89342">linkedin.com/in/dhruv-aggarwal</a></div>
+        <div class="contact-item"><div class="contact-dot"></div><a href="https://github.com/Dhruv-Aggarwal-07">github.com/Dhruv-Aggarwal-07</a></div>
+      </div>
+    </div>
+    <div class="header-divider"></div>
+    <div class="badges">
+      <span class="badge highlight">Internship Applicant</span>
+      <span class="badge">Full-Stack Dev</span>
+      <span class="badge">Social Changemaker</span>
+      <span class="badge">IoT Enthusiast</span>
+      <span class="badge">Open to Opportunities</span>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- MAIN: Projects + Experience -->
+    <div class="main-col">
+
+      <div class="section">
+        <div class="sec-title">Projects</div>
+
+        <div class="project-card">
+          <div class="project-name">EHSAASORA <span class="project-status">Ongoing</span></div>
+          <div class="project-desc">A creative digital platform connecting people through shared experiences, stories, and sentiments — blending technology with human empathy. Built using web technologies.</div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-name">SKILLENTIA <span class="project-status">Ongoing</span></div>
+          <div class="project-desc">Skill-discovery and development platform helping students identify, track, and grow capabilities through structured learning paths and peer assessments.</div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-name">SAATHI <span class="project-status">Ongoing</span></div>
+          <div class="project-desc">Peer-support and mentorship web app bridging the gap between students seeking guidance and those who can offer it within academic communities.</div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-name">SMART SELF-HEALING FARM <span class="project-status">Ongoing</span></div>
+          <div class="project-desc">IoT-integrated smart agriculture system that detects anomalies and initiates autonomous corrective actions — targeting sustainable and efficient farming.</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="sec-title">Experience</div>
+        <div class="entry">
+          <div class="entry-head">
+            <div>
+              <div class="entry-role">Srijan Social Internship</div>
+              <div class="entry-org">UPES Dehradun</div>
+            </div>
+            <div class="entry-date">2025</div>
+          </div>
+          <div class="entry-desc">
+            <ul>
+              <li><strong>Changemaker</strong> (1st Year) — community outreach, awareness drives, and social impact activities</li>
+              <li><strong>Senior Mentor</strong> (2nd Year) — supervised junior volunteers, coordinated program activities</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR: Education + Skills -->
+    <div class="side-col">
+
+      <div>
+        <div class="side-sec-title">Education</div>
+        <div class="edu-block">
+          <div class="edu-degree">B.Tech — CS &amp; IT</div>
+          <div class="edu-school">University of Petroleum &amp; Energy Studies, Dehradun</div>
+          <div class="edu-year">2024 – 2028 · 2nd Year</div>
+        </div>
+        <div class="edu-block">
+          <div class="edu-degree">Senior Secondary (12th)</div>
+          <div class="edu-school">Masseeh Dilasa School</div>
+          <div class="edu-year">Completed 2024</div>
+        </div>
+        <div class="edu-block">
+          <div class="edu-degree">Secondary (10th)</div>
+          <div class="edu-school">Masseeh Dilasa School</div>
+          <div class="edu-year">Completed 2022</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="side-sec-title">Technical Skills</div>
+        <div class="skill-row">
+          <span class="skill-name">Python</span>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">C / C++</span>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Java</span>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Web Development</span>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">HTML / CSS / JS</span>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">IoT / Hardware</span>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="side-sec-title">Clubs &amp; Memberships</div>
+        <div class="tag-cloud">
+          <span class="tag dark">CSA</span>
+          <span class="tag dark">CSI</span>
+          <span class="tag dark">ACM</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Dhruv Aggarwal · CV 2025</span>
+    <span>Page 1 of 2</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     PAGE 2 — Volunteering + Achievements + Hobbies
+     ════════════════════════════════ -->
+<p class="screen-label">◆ Page 2 of 2</p>
+<div class="a4-page">
+
+  <div class="mini-header">
+    <div>
+      <div class="mini-name">Dhruv <em>Aggarwal</em></div>
+      <div class="mini-tag">B.Tech CSI · UPES Dehradun · 2nd Year</div>
+    </div>
+    <div class="mini-pg">Continued — Page 2 of 2</div>
+  </div>
+
+  <div class="body">
+
+    <!-- MAIN: Volunteering -->
+    <div class="main-col">
+
+      <div class="section">
+        <div class="sec-title">Volunteering</div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <div>
+              <div class="entry-role">Lead Enabler</div>
+              <div class="entry-org">Samarth Internship · UPES</div>
+            </div>
+            <div class="entry-date">2nd Year · 2025–2026</div>
+          </div>
+          <div class="entry-desc">Led a team of student volunteers — facilitated community engagement sessions, coordinated between multiple stakeholders, and drove measurable social impact across program modules. Demonstrated strong leadership and organizational skills in a high-responsibility role.</div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <div>
+              <div class="entry-role">Senior Mentor</div>
+              <div class="entry-org">Srijan Social Internship · UPES</div>
+            </div>
+            <div class="entry-date">2nd Year · 2025–2026</div>
+          </div>
+          <div class="entry-desc">Mentored first-year Changemakers by providing guidance through community challenges, resolving conflicts, and helping streamline volunteer operations. Took ownership of program evaluation and activity reporting.</div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <div>
+              <div class="entry-role">Changemaker</div>
+              <div class="entry-org">Srijan Social Internship · UPES</div>
+            </div>
+            <div class="entry-date">1st Year · 2024–2025</div>
+          </div>
+          <div class="entry-desc">Participated in ground-level social outreach, contributing to initiatives focused on education awareness and community well-being in the Dehradun region. Developed interpersonal communication and fieldwork skills.</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="sec-title">Extracurriculars</div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <div>
+              <div class="entry-role">Football &amp; Sports</div>
+              <div class="entry-org">Intra-college &amp; Inter-college Events</div>
+            </div>
+          </div>
+          <div class="entry-desc">Active participant in college football tournaments and sports events. Represented department in inter-college competitions, developing teamwork and competitive spirit.</div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <div>
+              <div class="entry-role">Guitar &amp; Music</div>
+              <div class="entry-org">Independent · Self-taught</div>
+            </div>
+          </div>
+          <div class="entry-desc">Dedicated guitarist with a passion for music as a creative outlet. Explores various genres independently, demonstrating perseverance and self-driven learning.</div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <div>
+              <div class="entry-role">Multi-Domain Competitions</div>
+              <div class="entry-org">UPES &amp; Inter-college</div>
+            </div>
+          </div>
+          <div class="entry-desc">Participated in multiple competitions including treasure hunts, hackathons, cultural events, and technical fests — showcasing versatility and adaptability across domains.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR: Achievements + Interests -->
+    <div class="side-col">
+
+      <div>
+        <div class="side-sec-title">Achievements</div>
+
+        <div class="achieve-item">
+          <div class="achieve-icon">🥇</div>
+          <div class="achieve-text">
+            <strong>1st — Interschool Science Exhibition (×2)</strong>
+            Secured first place during both 10th and 12th grade — consistent excellence in scientific thinking and innovation.
+          </div>
+        </div>
+
+        <div class="achieve-item">
+          <div class="achieve-icon">🥈</div>
+          <div class="achieve-text">
+            <strong>2nd — Circuit Craft 2.0</strong>
+            College-level electronics and hardware design competition, 1st year at UPES.
+          </div>
+        </div>
+
+        <div class="achieve-item">
+          <div class="achieve-icon">★</div>
+          <div class="achieve-text">
+            <strong>Hackathon Participant</strong>
+            Competed in multiple hackathons, building rapid prototypes under time constraints.
+          </div>
+        </div>
+
+        <div class="achieve-item">
+          <div class="achieve-icon">🏅</div>
+          <div class="achieve-text">
+            <strong>Sports &amp; Cultural Events</strong>
+            Active participant across sports tournaments and cultural competitions at college level.
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="side-sec-title">Clubs &amp; Societies</div>
+        <div style="margin-bottom:6px; font-size:11px; color:var(--ink-mid); line-height:1.6;">
+          <strong style="color:var(--ink);">CSA</strong> — Computer Society Association<br>
+          <strong style="color:var(--ink);">CSI</strong> — Computer Society of India<br>
+          <strong style="color:var(--ink);">ACM</strong> — Assoc. for Computing Machinery
+        </div>
+      </div>
+
+      <div>
+        <div class="side-sec-title">Soft Skills</div>
+        <div class="tag-cloud">
+          <span class="tag">Leadership</span>
+          <span class="tag">Teamwork</span>
+          <span class="tag">Communication</span>
+          <span class="tag">Problem Solving</span>
+          <span class="tag">Adaptability</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="side-sec-title">Hobbies &amp; Interests</div>
+        <div class="tag-cloud">
+          <span class="tag">⚽ Football</span>
+          <span class="tag">🎸 Guitar</span>
+          <span class="tag">🏋️ Gym</span>
+          <span class="tag">💻 Open Source</span>
+          <span class="tag">🌱 Social Impact</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="side-sec-title">Languages</div>
+        <div class="skill-row">
+          <span class="skill-name">English</span>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Hindi</span>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Dhruv Aggarwal · dhruv07aggarwal@gmail.com · +91 7078115965</span>
+    <span>Page 2 of 2</span>
+  </div>
+
+</div>
+
+<p class="print-hint">Press Ctrl+P / ⌘+P → Save as PDF &nbsp;|&nbsp; Set margins to "None" for best results</p>
+
+</body>
+</html>
